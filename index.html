@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AQI Checker</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+    <h1>AQI Checker</h1>
+    <p class="subtitle">Check the Air Quality Index of any city 🌫️</p>
+
+    <div class="card">
+        <input
+            id="city-input"
+            type="text"
+            placeholder="Enter city name"
+        />
+        <button id="check-btn">Check AQI</button>
+
+        <div class="status-row">
+            <div id="loader" class="loader"></div>
+            <div id="status" class="status"></div>
+        </div>
+    </div>
+
+    <div id="result-card" class="result-card" style="display:none;">
+        <h2 id="city-title"></h2>
+        <p><strong>Exact AQI:</strong> <span id="aqi-value"></span></p>
+        <p id="aqi-meaning"></p>
+        <p class="time" id="time"></p>
+    </div>
+</div>
+<footer class="footer-fixed">
+    Made with ❤ by <strong>Rahul Kumar Maurya</strong>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
