@@ -148,3 +148,20 @@ body {
     font-size: 0.9rem;
     z-index: 1000;
 }
+.download-btn {
+    margin-top: 12px;
+}
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-row button {
+  width: 50%;
+}
+
+.clear-btn {
+  background: #ff4d4d;
+  color: white;
+}

@@ -1,5 +1,5 @@
-// Yaha apna WAQI token daalo
 const WAQI_TOKEN = "74e53ef1a18b92b83712c1ad5498a2cd7815fb8b";
+let chartinstance = null;
 
 const cityInput   = document.getElementById("city-input");
 const checkBtn    = document.getElementById("check-btn");
@@ -66,6 +66,10 @@ async function handleCheck() {
         aqiMeaningEl.textContent = aqiMeaningExact(aqi);
         timeEl.textContent = time ? `Last update: ${time}` : "";
 
+        storeAQIData(cityName, aqi);
+        showChart();
+
+
         setLoading(false, "Done ✅");
     } catch (err) {
         console.error(err);
@@ -80,3 +84,69 @@ cityInput.addEventListener("keydown", (e) => {
         handleCheck();
     }
 });
+function storeAQIData(city, aqi) {
+  let history = JSON.parse(localStorage.getItem("aqiHistory")) || [];
+
+  history.push({
+    city: city,
+    aqi: aqi,
+    time: new Date().toLocaleString()
+  });
+
+  localStorage.setItem("aqiHistory", JSON.stringify(history));
+}
+function showChart() {
+  let data = JSON.parse(localStorage.getItem("aqiHistory")) || [];
+
+  const labels = data.map(d => d.city);
+  const values = data.map(d => d.aqi);
+
+  const ctx = document.getElementById("aqiChart");
+
+  // OLD CHART DESTROY
+  if (chartinstance) {
+ chartinstance.destroy();
+  }
+
+  chartinstance = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "AQI Level",
+        data: values
+      }]
+    }
+  });
+}
+
+
+
+
+function downloadCSV() {
+  let data = JSON.parse(localStorage.getItem("aqiHistory")) || [];
+
+  if (data.length === 0) {
+    alert("No data to download!");
+    return;
+  }
+
+  let csv = "City,AQI,Time\n";
+
+  data.forEach(row => {
+    csv += `${row.city},${row.aqi},${row.time}\n`;
+  });
+
+  const blob = new Blob([csv], { type: "text/csv" });
+  const url = window.URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "aqi_data.csv";
+  a.click();
+}
+function clearData() {
+  localStorage.removeItem("aqiHistory");
+  alert("Data Cleared!");
+  location.reload(); 
+}
